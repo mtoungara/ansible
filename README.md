@@ -45,3 +45,16 @@ Allez sur GitHub → Settings → SSH and GPG keys → New SSH key.
 ssh -T git@github.com
 
 Hi username! You've successfully authenticated, but GitHub does not provide shell access.
+
+## git config 
+git config --global credential.helper cache
+git credential-manager configure
+ssh-keygen -t ed25519 -C "mtoungara"
+ls -lrta ~/.ssh/
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+cat ~/.ssh/id_ed25519.pub
+git remote set-url origin
+git remote set-url origin git@github.com:/mtoungara/ansible-1.git
+ssh -T git@github.com
+git push -u origin main
